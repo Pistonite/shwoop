@@ -1,12 +1,13 @@
 version: '3'
 
 includes:
+  common:
+    taskfile: ./node_modules/mono-dev/task/common.yaml
+    flatten: true
+    optional: true
+
   git:
     taskfile: ./node_modules/mono-dev/task/git.yaml
-    internal: true
-    optional: true
-  ecma:
-    taskfile: ./node_modules/mono-dev/task/ecma.yaml
     internal: true
     optional: true
   cargo:
@@ -14,32 +15,31 @@ includes:
     internal: true
     optional: true
 
+  client:    { taskfile: ./packages/client, dir: ./packages/client, internal: true }
+  server:    { taskfile: ./packages/server, dir: ./packages/server, internal: true }
+
 tasks:
   install:
     - pnpm install
 
   build:
-    - task: ecma:app-build
+    - task: client:build
     - cargo build {{.CLI_ARGS}}
 
-  build-client:
-    - task: ecma:app-build
-
   run:
-    - task: ecma:app-build
+    - task: client:build
     - cargo run -- {{.CLI_ARGS}}
     
   check:
-    - task: ecma:check
-    - task: cargo:clippy-all
-    - task: cargo:fmt-check
+    - task: client:check
+    - task: server:check
 
   test:
-    - cargo test
+    - task: server:test
 
   fix:
-    - task: ecma:fix
-    - task: cargo:fmt-fix
+    - task: client:fix
+    - task: server:fix
 
   upgrade:
     - pnpm up mono-dev @types/node

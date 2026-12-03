@@ -1,43 +1,5 @@
-[package]
-name = "shwoop"
-description = "Tool to serve static webpage with build-and-hot-reload feature"
-repository = "https://github.com/Pistonite/shwoop"
-authors = ["Pistonight <pistonknight@outlook.com>"]
-version = "0.2.2"
-edition = "2024"
-license = "MIT"
-keywords = ["hot-reload", "dev-server", "static-files", "web", "build"]
-categories = ["development-tools", "web-programming::http-server", "command-line-utilities"]
-include = [
-    "dist/**/*.js",
-    "dist/**/*.rs",
-    "dist/**/*.js.map",
-    "src/**/*.rs",
-    "src/**/*.html",
-    "/LICENSE",
+[workspace]
+resolver = "2"
+members = [
+    "packages/server"
 ]
-
-
-[dependencies.cu]
-package = "pistonite-cu"
-version = "0.9.0"
-features = [ "cli", "derive", "coroutine", "process" ]
-# path = "../cu/packages/copper"
-
-[dependencies]
-actix = "0.13.5"
-actix-files = "0.6.10"
-actix-web = "4.14.0"
-actix-ws = "0.4.0"
-dashmap = "6.2.1"
-log = "0.4.33"
-lol_html = "3.0.0"
-tokio = "1"
-oneshot = { version = "0.2.1", features = [ "async" ] }
-watchexec = "8.2.0"
-watchexec-events = "6.1.0"
-watchexec-signals = "5.0.1"
-
-[package.metadata.binstall.signing]
-algorithm = "minisign"
-pubkey = "RWThJQKJaXayoZBe0YV5LV4KFkQwcqQ6Fg9dJBz18JnpHGdf/cHUyKs+"

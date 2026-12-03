@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import fsSync from "node:fs";
 import path from "node:path";
 
 import { type Plugin } from "mono-dev/vite";
@@ -39,21 +40,29 @@ const postProcess = (): Plugin => {
         closeBundle: async () => {
             const srcDir = path.resolve(import.meta.dirname, "src");
             const distDir = path.resolve(import.meta.dirname, "dist");
+            const serverDistDir = path.resolve(import.meta.dirname, "..", "server", "dist");
+            if (fsSync.existsSync(serverDistDir)) {
+                await fs.rm(serverDistDir, { recursive: true, force: true });
+            }
+            await fs.mkdir(serverDistDir, { recursive: true });
+
             let files: string[] = [];
             try {
-                files = (await fs.readdir(distDir)).filter((f) => f.endsWith(".js.map"));
+                files = await fs.readdir(distDir);
             } catch {
                 console.error("failed to read dist, not post processing");
                 return;
             }
-            if (files.length === 0) {
+            const jsMapFiles = files.filter((f) => f.endsWith(".js.map"));
+
+            if (jsMapFiles.length === 0) {
                 throw new Error("No .js.map file found in dist");
             }
-            if (files.length > 1) {
+            if (jsMapFiles.length > 1) {
                 throw new Error(`Expected 1 .js.map file in dist, found ${files.length}`);
             }
-            const name = files[0];
-            const sourceName = name.substring(0, name.length - 4);
+            const name = jsMapFiles[0];
+            const sourceName = name.substring(0, name.length - 4 /* .map */);
 
             let bootstrapJs = await fs.readFile(path.join(srcDir, "bootstrap.js"), "utf-8");
             bootstrapJs = bootstrapJs
@@ -61,7 +70,7 @@ const postProcess = (): Plugin => {
                 .trim();
             // note bootstrap.js doesn't need to be hashed because it will be injected directly
             // into served html pages
-            await fs.writeFile(path.join(distDir, "bootstrap.js"), bootstrapJs);
+            await fs.writeFile(path.join(serverDistDir, "bootstrap.js"), bootstrapJs);
 
             const metadataRs = `
 /// Generated metadata about JS bundle - do no edit manually
@@ -70,7 +79,11 @@ pub static JS_SOURCEMAP: &str = include_str!("${name}");
 pub static JS_SOURCE: &str = include_str!("${sourceName}");
 pub static JS_BOOTSTRAP: &str = concat!("<script>",include_str!("bootstrap.js"),"</script>");
 `;
-            await fs.writeFile(path.join(distDir, "metadata.rs"), metadataRs);
+            await fs.writeFile(path.join(serverDistDir, "metadata.rs"), metadataRs);
+
+            for (const x of files) {
+                await fs.copyFile(path.join(distDir, x), path.join(serverDistDir, x));
+            }
         },
     };
 };
