@@ -57,6 +57,7 @@ fn main(args: args::Args) -> cu::Result<()> {
         Arc::clone(&sessions),
         path.clone(),
     );
+    let server_thread = cu::check!(server_thread, "failed to start http server")?;
     cu::hint!("webpage hosted at {host_address}");
     if !args.host {
         cu::hint!("use --host to expose the server to local network");

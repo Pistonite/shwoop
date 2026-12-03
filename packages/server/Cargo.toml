@@ -32,7 +32,7 @@ dashmap = "6.2.1"
 log = "0.4.35"
 lol_html = "3.0.3"
 tokio = "1"
-oneshot = { version = "0.2.1", features = [ "async" ] }
+oneshot = { version = "0.2.1", features = [ "std", "async" ] }
 watchexec = "8.4.4"
 watchexec-events = "6.1.3"
 watchexec-signals = "5.1.1"
