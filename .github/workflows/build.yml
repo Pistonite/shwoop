@@ -15,7 +15,7 @@ jobs:
         with:
           ecma-pnpm: true
           rust: stable
-      - run: task build-client
+      - run: task exec -- client:build
       - run: task check
       - run: task test
   build:
@@ -38,7 +38,7 @@ jobs:
           ecma-pnpm: true
           rust: stable
           rust-native: ${{ matrix.target }}
-      - run: task build-client
+      - run: task exec -- client:build
       - uses: Pistonight/mono-dev/actions/rust-xplat@main
         with:
           arch: ${{ matrix.target }}
