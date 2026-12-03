@@ -1,0 +1,15 @@
+{
+    "name": "shwoop-client",
+    "version": "0.0.0",
+    "type": "module",
+    "description": "WebSocket client to reload the page",
+    "private": true,
+    "devDependencies": {
+        "@types/node": "catalog:",
+        "mono-dev": "catalog:"
+    },
+    "pistonight/mono-dev": {
+        "oxlint": true
+    },
+    "imports": {}
+}

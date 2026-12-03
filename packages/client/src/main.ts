@@ -1,9 +1,9 @@
-import { StatusBar } from "./client/status_bar.ts";
-import { StateTracker } from "./client/tracker.ts";
-import { startWebsocketSession } from "./client/websocket.ts";
-import { Frame } from "./client/frame.ts";
-import { FrameMgr } from "./client/frame_mgr.ts";
-import { displayMs } from "./client/util.ts";
+import { StatusBar } from "./status_bar.ts";
+import { StateTracker } from "./tracker.ts";
+import { startWebsocketSession } from "./websocket.ts";
+import { Frame } from "./frame.ts";
+import { FrameMgr } from "./frame_mgr.ts";
+import { displayMs } from "./util.ts";
 
 const main = async () => {
     const initialPathname = location.pathname + location.search + location.hash;

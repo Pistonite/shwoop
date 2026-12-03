@@ -241,7 +241,9 @@ export class StatusBar {
         // Jump back to prevWidth without animating, then apply class+width together
         // so both color and width transitions fire at the same time
         this.labelContainer.style.width = prevWidth + "px";
-        void this.labelContainer.offsetWidth; // force reflow
+        // force reflow by reading the offset width
+        // oxlint-disable-next-line typescript/no-meaningless-void-operator
+        void this.labelContainer.offsetWidth;
         this.labelContainer.style.transition = "";
         this.label.className = `${BIN_NAME}--status-bar-label ${color}`;
         this.labelContainer.style.width = nextWidth + "px";

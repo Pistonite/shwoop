@@ -1,0 +1,17 @@
+version: '3'
+
+includes:
+  ecma:
+    taskfile: ./node_modules/mono-dev/task/ecma.yaml
+    internal: true
+    optional: true
+
+tasks:
+  build:
+    - task: ecma:app-build
+
+  check:
+    - task: ecma:check
+
+  fix:
+    - task: ecma:fix

@@ -1,3 +1,9 @@
 minimumReleaseAgeExclude:
   - '@pistonite/*'
 
+packages:
+  - packages/client
+
+catalog:
+  '@types/node': ^26
+  mono-dev: github:pistonight/mono-dev#dist

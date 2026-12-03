@@ -1,0 +1,9 @@
+node_modules
+package-lock.json
+.eslintcache
+.prettierignore
+eslint.config.js
+oxlint.config.*
+tsconfig*.json
+/index.html
+/dist
